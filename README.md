@@ -178,6 +178,7 @@ with socketserver.TCPServer(("", PORT), MyHandler) as server:
 ```
 
 OUTPUT:
+![alt text](<Screenshot (10).png>)
 
 RESULT:
 
