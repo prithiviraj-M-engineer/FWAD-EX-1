@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Laptop Specifications</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .info {
+            background: #eef2ff;
+            padding: 15px;
+            margin: 12px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Laptop Specifications</h1>
+    <p>Windows System Information</p>
+
+    <div id="specifications">
+        Loading system information...
+    </div>
+
+</div>
+
+<script>
+fetch("/specs")
+.then(response => response.json())
+.then(data => {
+
+    let output = "";
+
+    for (let key in data) {
+        output += `
+            <div class="info">
+                <b>${key}:</b> ${data[key]}
+            </div>
+        `;
+    }
+
+    document.getElementById("specifications").innerHTML = output;
+
+});
+</script>
+
+</body>
+</html>
